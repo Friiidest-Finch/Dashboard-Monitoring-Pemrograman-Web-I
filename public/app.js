@@ -8,7 +8,6 @@
   let devicePage = 1;
   const pageSize = 5;
 
-  // Semua perangkat dan alert di bawah adalah data contoh untuk demo akademik.
   const devices = [
     { name:"CORE-SW-01", ip:"10.10.1.1", type:"Switch", status:"Online", cpu:24, memory:48, uptime:"42d 08h" },
     { name:"APP-SRV-01", ip:"10.10.2.10", type:"Server", status:"Online", cpu:36, memory:64, uptime:"18d 13h" },
