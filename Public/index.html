@@ -1,1 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sentinel Monitor adalah dashboard monitoring infrastruktur dengan data simulasi untuk demonstrasi project.">
+  <title>Sentinel — Infrastructure Monitoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-icon"><span></span><span></span><span></span><span></span></span><span>SENTINEL<span class="brand-sub">MONITORING SYSTEM</span></span></a>
+      <div class="side-section-label">OVERVIEW</div>
+      <nav class="side-nav">
+        <button class="side-link active" data-page="overview"><span class="side-symbol">◫</span> Dashboard <span class="active-line"></span></button>
+        <button class="side-link" data-page="servers"><span class="side-symbol">▤</span> Server & Devices <span class="nav-count" id="navDeviceCount">15</span></button>
+        <button class="side-link" data-page="alerts"><span class="side-symbol">♧</span> Alert Center <span class="nav-count alert-count">3</span></button>
+        <button class="side-link" data-page="traffic"><span class="side-symbol">⌁</span> Network Traffic</button>
+      </nav>
+      <div class="side-section-label tools-label">MANAGEMENT</div>
+      <nav class="side-nav">
+        <button class="side-link" data-page="reports"><span class="side-symbol">▥</span> Reports</button>
+        <button class="side-link" data-page="settings"><span class="side-symbol">⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-status"><span class="pulse-dot"></span><div><strong>Monitoring active</strong><small>All systems operational</small></div></div>
+      <div class="sidebar-user"><div class="user-avatar">SA</div><div class="user-copy"><strong>System Admin</strong><small>Administrator</small></div><button id="userMenu" aria-label="Menu akun">···</button></div>
+      <div class="sidebar-version">SENTINEL v1.0.0 <span>•</span> DEMO BUILD</div>
+    </aside>
 
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button id="mobileMenu" class="mobile-menu" aria-label="Buka menu">☰</button><div class="crumb">Workspace <span>/</span> <strong id="crumbName">Dashboard</strong></div></div>
+        <div class="topbar-actions"><div class="system-state"><span class="pulse-dot"></span> SYSTEM NORMAL</div><button class="top-icon" id="refreshBtn" title="Refresh data" aria-label="Refresh data">↻</button><button class="top-icon notification-btn" id="notificationBtn" title="Lihat notifikasi" aria-label="Lihat notifikasi">♧<i></i></button><div class="top-divider"></div><div class="top-time"><span id="clock">--:--:--</span><small>LOCAL TIME</small></div></div>
+      </header>
+
+      <section class="page-title-row"><div><div class="section-kicker"><span class="kicker-line"></span> INFRASTRUCTURE / OVERVIEW</div><h1 id="pageTitle">System Overview<span class="title-period">.</span></h1><p id="pageSubtitle">Pantau kondisi infrastruktur dan performa sistem secara menyeluruh.</p></div><div class="title-actions"><button class="btn btn-outline-custom" id="exportBtn"><span>↓</span> Export CSV</button><button class="btn btn-primary-custom" id="reportBtn"><span>＋</span> Generate report</button></div></section>
+
+      <div class="demo-banner"><span class="demo-icon">ⓘ</span><div><strong>DEMO ENVIRONMENT</strong><span>Data pada dashboard ini adalah simulasi untuk keperluan demonstrasi, bukan metrik perangkat real-time.</span></div><span class="demo-badge">SIMULATED DATA</span></div>
+
+      <section class="metric-grid">
+        <article class="metric-card"><div class="metric-head"><span>TOTAL DEVICES</span><span class="metric-icon blue">▤</span></div><div class="metric-value">15 <span class="metric-unit">devices</span></div><div class="metric-foot"><span class="status-dot green-dot"></span> 12 online <span class="foot-separator">/</span> 3 need attention</div><div class="mini-bars bars-blue"><i style="height:35%"></i><i style="height:55%"></i><i style="height:44%"></i><i style="height:68%"></i><i style="height:51%"></i><i style="height:80%"></i><i style="height:61%"></i><i style="height:92%"></i><i style="height:66%"></i><i style="height:76%"></i><i style="height:57%"></i><i style="height:85%"></i></div></article>
+        <article class="metric-card"><div class="metric-head"><span>CPU UTILIZATION</span><span class="metric-icon violet">⌘</span></div><div class="metric-value"><span id="cpuValue">34</span><span class="metric-unit">%</span><span class="trend positive">↘ 4.2%</span></div><div class="progress metric-progress"><div id="cpuBar" class="progress-bar cpu-bar" style="width:34%"></div></div><div class="metric-foot">Average across monitored nodes</div></article>
+        <article class="metric-card"><div class="metric-head"><span>MEMORY USAGE</span><span class="metric-icon amber">▥</span></div><div class="metric-value"><span id="memoryValue">58</span><span class="metric-unit">%</span><span class="trend neutral">↔ 0.8%</span></div><div class="progress metric-progress"><div id="memoryBar" class="progress-bar memory-bar" style="width:58%"></div></div><div class="metric-foot">Healthy range <strong>·</strong> 40–75%</div></article>
+        <article class="metric-card"><div class="metric-head"><span>NETWORK THROUGHPUT</span><span class="metric-icon cyan">⌁</span></div><div class="metric-value"><span id="trafficValue">42.8</span><span class="metric-unit">Mbps</span><span class="trend positive">↗ 8.6%</span></div><div class="throughput-line"><svg viewBox="0 0 180 28" preserveAspectRatio="none" aria-label="Grafik mini throughput"><path d="M0 22 L15 19 L30 22 L45 10 L60 15 L75 6 L90 13 L105 8 L120 17 L135 4 L150 9 L165 2 L180 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="metric-foot">Inbound + outbound traffic</div></article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="surface chart-panel"><div class="panel-head"><div><div class="panel-title">Performance Metrics</div><div class="panel-subtitle">CPU, memory & network utilization over time</div></div><div class="chart-legend"><span><i class="legend-dot cpu-legend"></i>CPU</span><span><i class="legend-dot memory-legend"></i>Memory</span><span><i class="legend-dot traffic-legend"></i>Network</span></div></div><div class="chart-wrap"><div class="y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="chart-main"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg id="performanceChart" viewBox="0 0 700 220" preserveAspectRatio="none" role="img" aria-label="Grafik performa CPU, memory dan network"><defs><linearGradient id="cpuFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#6f77f7" stop-opacity=".22"/><stop offset="100%" stop-color="#6f77f7" stop-opacity="0"/></linearGradient></defs><path id="cpuArea" fill="url(#cpuFill)" d=""></path><path id="cpuPath" class="chart-line cpu-line" d=""></path><path id="memoryPath" class="chart-line memory-line" d=""></path><path id="trafficPath" class="chart-line traffic-line" d=""></path></svg><div class="x-axis"><span>-55m</span><span>-45m</span><span>-35m</span><span>-25m</span><span>-15m</span><span>-5m</span><span>NOW</span></div></div></div><div class="chart-note"><span class="status-dot green-dot"></span> Metrics refreshed automatically <span class="note-divider">·</span> <span id="lastUpdated">Updated just now</span></div></article>
+        <article class="surface health-panel"><div class="panel-head"><div><div class="panel-title">System Health</div><div class="panel-subtitle">Overall infrastructure status</div></div><button class="more-btn" aria-label="Opsi kesehatan sistem" id="healthInfo">···</button></div><div class="health-score"><div class="health-ring"><div class="ring-inner"><strong>96<span>%</span></strong><small>HEALTH SCORE</small></div></div></div><div class="health-status"><span class="status-dot green-dot"></span><strong>Systems are healthy</strong><small>Most services running normally</small></div><div class="health-breakdown"><div><span><i class="status-dot green-dot"></i> Operational</span><strong>12 <small>devices</small></strong></div><div><span><i class="status-dot yellow-dot"></i> Warning</span><strong>2 <small>devices</small></strong></div><div><span><i class="status-dot red-dot"></i> Critical</span><strong>1 <small>device</small></strong></div></div></article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="surface devices-panel"><div class="panel-head"><div><div class="panel-title">Monitored Devices</div><div class="panel-subtitle">Status perangkat dan resource utilization</div></div><button class="text-action" data-goto="servers">View all devices <span>↗</span></button></div><div class="table-responsive"><table class="table device-table align-middle"><thead><tr><th>DEVICE NAME</th><th>TYPE</th><th>STATUS</th><th>CPU</th><th>MEMORY</th><th>UPTIME</th><th></th></tr></thead><tbody id="deviceTable"></tbody></table></div><div class="table-footer"><span id="tableSummary">Showing 5 of 15 devices</span><div class="pagination-mini"><button id="prevPage" aria-label="Halaman sebelumnya">‹</button><span id="pageNumber">1 / 3</span><button id="nextPage" aria-label="Halaman selanjutnya">›</button></div></div></article>
+        <article class="surface alerts-panel"><div class="panel-head"><div><div class="panel-title">Recent Alerts <span class="alert-number">3</span></div><div class="panel-subtitle">Events requiring attention</div></div><button class="text-action" data-goto="alerts">View all <span>↗</span></button></div><div id="alertList" class="alert-list"></div><div class="alert-panel-footer"><span class="status-dot green-dot"></span> Alert engine is active</div></article>
+      </section>
+      <footer class="footer"><span>© 2026 Sentinel Monitoring System</span><span>Built for infrastructure visibility <i>•</i> <span id="footerTime">--:--:--</span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content detail-modal"><div class="modal-header"><div><div class="section-kicker">SENTINEL / DETAILS</div><h2 class="modal-title" id="detailTitle">Device details</h2></div><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div><div class="modal-body" id="detailBody"></div><div class="modal-footer"><button class="btn btn-outline-custom" data-bs-dismiss="modal">Close</button></div></div></div></div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast" role="status"><div class="toast-body" id="toastText">Data diperbarui.</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
