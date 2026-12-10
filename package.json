@@ -1,0 +1,8 @@
+{
+  "name": "sentinel-monitoring-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard monitoring infrastruktur simulasi berbasis HTML, CSS, Bootstrap, JavaScript, dan Node.js untuk Vercel.",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
